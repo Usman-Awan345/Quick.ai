@@ -5,25 +5,26 @@ import { clerkMiddleware } from '@clerk/express';
 import aiRouter from './routes/aiRoutes.js';
 import connectCloudinary from './config/cloudinary.js';
 import userRouter from './routes/userRoutes.js';
+import serverless from 'serverless-http';
 
 const app = express();
 
+// Connect Cloudinary
 await connectCloudinary();
+
 app.use(cors());
 app.use(express.json());
 
-
-// Clerk middleware (auth check injects req.auth)
+// Clerk middleware
 app.use(clerkMiddleware());
 
 // Test route
 app.get('/', (req, res) => res.send('Server is Live!'));
 
-// AI Routes
+// API Routes
 app.use('/api/ai', aiRouter);
 app.use('/api/user', userRouter);
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log('✅ Server is running on port', PORT);
-});
+// ❌ app.listen hata do
+// ✅ Vercel serverless handler export karo
+export const handler = serverless(app);
