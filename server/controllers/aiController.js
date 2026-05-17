@@ -10,13 +10,13 @@ import pdf from 'pdf-parse/lib/pdf-parse.js'
 
 const AI = new OpenAI({
   apiKey: process.env.GEMINI_API_KEY,
-  baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
+  baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/", 
 });
 
 // ========== Generate Article ==========
 export const generateArticle = async (req, res) => {
   try {
-    const { userId } = req.auth(); // ✅ FIXED
+    const { userId } = req.auth(); 
     const { prompt, length } = req.body;
     const { plan, free_usage } = req;
 
